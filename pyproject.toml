@@ -1,0 +1,13 @@
+[project]
+name = "logrot-ledger"
+version = "0.3.0"
+description = "Size-based nginx log rotation backed by a sqlite ledger"
+requires-python = ">=3.10"
+authors = [{ name = "Evan Graham" }]
+license = { text = "MIT" }
+
+[project.scripts]
+logrot = "logrot.cli:main"
+
+[tool.setuptools]
+packages = ["logrot"]
