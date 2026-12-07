@@ -91,6 +91,17 @@ class PruneTest(unittest.TestCase):
                 self.assertEqual(len(removed), 2)
                 self.assertEqual(len(ledger.archives_for(str(source))), 1)
 
+    def test_zero_keep_removes_all_archives(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'access.log'
+            with Ledger(root / 'ledger.sqlite3') as ledger:
+                source.write_bytes(b'payload')
+                rotate(source, ledger, now=FIXED)
+                removed = prune(source, ledger, 0)
+                self.assertEqual(len(removed), 1)
+                self.assertEqual(ledger.archives_for(str(source)), [])
+
     def test_negative_keep_rejected(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
